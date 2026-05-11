@@ -1,13 +1,39 @@
 {
   "name": "@lithosphere/blockchain-core",
   "version": "0.1.0",
-  "description": "Lithosphere L1 Blockchain Core - Smart Contracts, SDK, and Chain Implementation",
-  "private": true,
-  "main": "./dist/index.js",
+  "description": "Lithosphere core primitives — networks, typed ABIs, errors, shared types. Zero runtime deps.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./abis/*.json": "./src/abis/*.json"
+  },
+  "files": [
+    "dist",
+    "src/abis/*.json",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsc",
-    "test": "jest --passWithNoTests",
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "lint": "eslint \"src/**/*.ts\"",
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
     "typecheck": "tsc --noEmit",
@@ -16,16 +42,22 @@
   "keywords": [
     "lithosphere",
     "blockchain",
-    "smart-contracts",
     "sdk",
-    "web3"
+    "web3",
+    "abi",
+    "lep100"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaJLabs/Lithosphere",
+    "directory": "Makalu/packages/blockchain-core"
+  },
   "devDependencies": {
-    "@types/jest": "^29.5.14",
     "@types/node": "^20.0.0",
-    "eslint": "^8.57.0",
-    "jest": "^29.7.0",
-    "ts-jest": "^29.4.6",
-    "typescript": "^5.3.0"
+    "@vitest/coverage-v8": "^1.2.0",
+    "rimraf": "^5.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0"
   }
 }
